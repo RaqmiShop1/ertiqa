@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>بطاقة تواصل — ارتقاء</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* بطاقة تواصل داكنة فاخرة على هوية ارتقاء — عمود واحد وسط الشاشة */
+  --ivory:#FAF7F1;
+  --sand:#F1E9DC;
+  --bronze:#A97E4F;
+  --bronze-deep:#7A5936;
+  --ink:#2E2217;
+  --gold:#C9A86C;
+  --teal:#2F8F8F;
+  --tan-1:#C69D72;
+  --tan-2:#B08756;
+  --bg-1:#FAF7F1;
+  --bg-2:#F1E9DC;
+  --panel:rgba(255,255,255,.66);
+  --font-display:"Amiri","Times New Roman",serif;
+  --font-body:"Tajawal","Segoe UI",system-ui,sans-serif;
+  color-scheme: light;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+body{
+  font-family:var(--font-body);
+  background:linear-gradient(180deg,var(--bg-1),var(--bg-2));
+  color:var(--ink);
+  line-height:1.8;
+  font-size:17px;
+  min-height:100svh;
+  padding:34px 16px 44px;
+  position:relative;
+}
+body::before{
+  content:"";position:fixed;inset:0;z-index:-1;
+  background:url("assets/hero-light.jpg") center/cover no-repeat;
+  opacity:.5;
+}
+body::after{
+  content:"";position:fixed;inset:0;z-index:-1;
+  background:linear-gradient(180deg,rgba(250,247,241,.82),rgba(241,233,220,.9));
+}
+.card{
+  max-width:430px;margin-inline:auto;text-align:center;
+}
+@keyframes rise{
+  from{opacity:0;transform:translateY(22px)}
+  to{opacity:1;transform:translateY(0)}
+}
+.plaque{
+  width:min(260px,70vw);margin-inline:auto;
+  padding:32px 22px;
+  background:linear-gradient(170deg,var(--tan-1),var(--tan-2));
+  border-radius:999px 999px 16px 16px;
+  position:relative;
+  box-shadow:0 26px 60px rgba(110,78,45,.3);
+  animation:rise .9s cubic-bezier(.2,.7,.2,1) both;
+}
+.plaque::after{
+  content:"";position:absolute;inset:10px;
+  border:1px solid rgba(255,255,255,.5);
+  border-radius:999px 999px 9px 9px;pointer-events:none;
+}
+.plaque img{display:block;width:100%;height:auto}
+h1{
+  font-family:var(--font-display);font-weight:700;
+  font-size:clamp(24px,6vw,30px);line-height:1.5;
+  margin-top:24px;text-wrap:balance;
+  animation:rise .9s cubic-bezier(.2,.7,.2,1) .15s both;
+}
+h1{color:var(--bronze-deep)}
+.tag{
+  color:var(--ink-soft);font-size:15.5px;margin-top:4px;
+  animation:rise .9s cubic-bezier(.2,.7,.2,1) .25s both;
+}
+.rule{
+  width:110px;height:2px;margin:20px auto;border-radius:2px;
+  background:linear-gradient(90deg,transparent,var(--gold),transparent);
+  animation:rise .9s cubic-bezier(.2,.7,.2,1) .3s both;
+}
+.rows{
+  display:flex;flex-direction:column;gap:12px;text-align:start;
+  animation:rise .9s cubic-bezier(.2,.7,.2,1) .4s both;
+}
+.row{
+  display:flex;align-items:center;gap:14px;
+  background:var(--panel);
+  border:1px solid rgba(201,168,108,.5);
+  border-radius:14px;
+  padding:14px 16px;
+  box-shadow:0 10px 28px rgba(110,78,45,.12);
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+  transition:transform .2s,border-color .2s,background .2s;
+}
+.row:hover{transform:translateY(-2px);border-color:var(--gold)}
+.ico{
+  flex:none;width:44px;height:44px;border-radius:11px;
+  background:linear-gradient(170deg,var(--tan-1),var(--tan-2));
+  display:grid;place-items:center;color:#fff;
+  box-shadow:0 8px 18px rgba(110,78,45,.3);
+}
+.row .body{flex:1;min-width:0}
+.row .lbl{font-size:13px;color:var(--bronze);font-weight:800}
+.row .val{font-size:16.5px;color:var(--ink);font-weight:500;word-break:break-word}
+.row a.val{text-decoration:none}
+.row a.val:hover{color:var(--bronze-deep);text-decoration:underline}
+.copy{
+  flex:none;border:1px solid rgba(169,126,79,.5);background:rgba(255,255,255,.6);
+  color:var(--bronze-deep);border-radius:9px;
+  width:38px;height:38px;display:grid;place-items:center;cursor:pointer;
+  transition:background .2s,color .2s;
+}
+.copy:hover{background:rgba(201,168,108,.15)}
+.copy:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.site-btn{
+  display:flex;align-items:center;justify-content:center;gap:10px;
+  margin-top:18px;padding:14px;border-radius:999px;
+  background:var(--gold);color:#352513;font-weight:800;font-size:16.5px;
+  text-decoration:none;
+  box-shadow:0 14px 30px rgba(110,78,45,.3);
+  transition:transform .2s,box-shadow .2s;
+  animation:rise .9s cubic-bezier(.2,.7,.2,1) .5s both;
+}
+.site-btn:hover{transform:translateY(-2px);box-shadow:0 18px 36px rgba(110,78,45,.35)}
+.foot{
+  margin-top:26px;color:var(--ink-soft);font-size:13.5px;
+  animation:rise .9s cubic-bezier(.2,.7,.2,1) .6s both;
+}
+.toast{
+  position:fixed;bottom:22px;inset-inline-start:50%;transform:translateX(50%) translateY(16px);
+  background:var(--gold);color:#352513;font-weight:800;font-size:14.5px;
+  padding:9px 22px;border-radius:999px;opacity:0;pointer-events:none;
+  transition:opacity .25s,transform .25s;
+  box-shadow:0 10px 26px rgba(0,0,0,.4);
+}
+.toast.on{opacity:1;transform:translateX(50%) translateY(0)}
+</style>
+</head>
+<body>
+
+<div class="card">
+  <div class="plaque">
+    <img src="assets/logo-white.png" alt="شركة ارتقاء التنفيذية للمحاماة والاستشارات القانونية">
+  </div>
+  <h1>شركة ارتقاء التنفيذية</h1>
+  <p class="tag">للمحاماة والاستشارات القانونية</p>
+  <div class="rule" aria-hidden="true"></div>
+
+  <div class="rows">
+    <div class="row">
+      <div class="ico" aria-hidden="true"><svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413"/></svg></div>
+      <div class="body"><div class="lbl">واتساب</div><a class="val" href="https://wa.me/966549420001" target="_blank" rel="noopener" dir="ltr">0549420001</a></div>
+      <button class="copy" type="button" data-copy="https://wa.me/966549420001" aria-label="نسخ رابط الواتساب"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></button>
+    </div>
+    <div class="row">
+      <div class="ico" aria-hidden="true"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></svg></div>
+      <div class="body"><div class="lbl">جوال</div><a class="val" href="tel:+966549420001" dir="ltr">0549420001</a></div>
+      <button class="copy" type="button" data-copy="0549420001" aria-label="نسخ رقم الجوال"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></button>
+    </div>
+    <div class="row">
+      <div class="ico" aria-hidden="true"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .8 2.9a2 2 0 0 1-.5 2.1L8.1 10a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.4 1.9.7 2.9.8a2 2 0 0 1 1.7 2Z"/></svg></div>
+      <div class="body"><div class="lbl">هاتف</div><a class="val" href="tel:+966112500001" dir="ltr">0112500001</a></div>
+      <button class="copy" type="button" data-copy="0112500001" aria-label="نسخ رقم الهاتف"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></button>
+    </div>
+    <div class="row">
+      <div class="ico" aria-hidden="true"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 7L22 7"/></svg></div>
+      <div class="body"><div class="lbl">البريد الإلكتروني</div><a class="val" href="mailto:info@erteqa.co" dir="ltr">info@erteqa.co</a></div>
+      <button class="copy" type="button" data-copy="info@erteqa.co" aria-label="نسخ البريد الإلكتروني"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></button>
+    </div>
+    <div class="row">
+      <div class="ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M18.9 2H22l-6.8 7.8L23.3 22h-6.3l-4.9-6.4L6.5 22H3.4l7.3-8.3L1.2 2h6.4l4.4 5.9L18.9 2Zm-1.1 18.1h1.7L7.1 3.8H5.3l12.5 16.3Z"/></svg></div>
+      <div class="body"><div class="lbl">منصة X</div><a class="val" href="https://x.com/ErtiqaLaw" target="_blank" rel="noopener" dir="ltr">@ErtiqaLaw</a></div>
+      <button class="copy" type="button" data-copy="https://x.com/ErtiqaLaw" aria-label="نسخ رابط منصة X"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></button>
+    </div>
+    <div class="row">
+      <div class="ico" aria-hidden="true"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z" fill="currentColor" stroke="none"/></svg></div>
+      <div class="body"><div class="lbl">تيك توك</div><a class="val" href="https://www.tiktok.com/@ertiqaa3" target="_blank" rel="noopener" dir="ltr">@ertiqaa3</a></div>
+      <button class="copy" type="button" data-copy="https://www.tiktok.com/@ertiqaa3" aria-label="نسخ رابط تيك توك"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></button>
+    </div>
+    <div class="row">
+      <div class="ico" aria-hidden="true"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 10c0 7-9 12-9 12s-9-5-9-12a9 9 0 1 1 18 0Z"/><circle cx="12" cy="10" r="3"/></svg></div>
+      <div class="body"><div class="lbl">العنوان</div><a class="val" href="https://maps.app.goo.gl/dxqqiZtsg6FvVr17A" target="_blank" rel="noopener">الرياض – حي الملك فيصل – شارع خالد بن الوليد</a>
+      <div style="font-size:12.5px;color:var(--bronze);margin-top:2px">اضغط للانتقال إلى الموقع في خرائط Google</div></div>
+      <button class="copy" type="button" data-copy="https://maps.app.goo.gl/dxqqiZtsg6FvVr17A" aria-label="نسخ رابط الموقع في الخرائط"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></button>
+    </div>
+  </div>
+
+  <a class="site-btn" href="https://raqmishop1.github.io/ertiqa/" target="_blank" rel="noopener">
+    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 0 20 15.3 15.3 0 0 1 0-20Z"/></svg>
+    زيارة الموقع الإلكتروني
+  </a>
+
+  <p class="foot">شركة ارتقاء التنفيذية للمحاماة والاستشارات القانونية</p>
+</div>
+
+<div class="toast" role="status" aria-live="polite">تم النسخ</div>
+
+<script>
+(function(){
+  "use strict";
+  var toast = document.querySelector(".toast"), timer = 0;
+  function show(msg){
+    toast.textContent = msg;
+    toast.classList.add("on");
+    clearTimeout(timer);
+    timer = setTimeout(function(){ toast.classList.remove("on"); }, 1800);
+  }
+  function fallbackCopy(text){
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    var ok = false;
+    try{ ok = document.execCommand("copy"); }catch(e){}
+    document.body.removeChild(ta);
+    return ok;
+  }
+  document.querySelectorAll(".copy").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var text = btn.getAttribute("data-copy") || "";
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(text).then(
+          function(){ show("تم النسخ"); },
+          function(){ show(fallbackCopy(text) ? "تم النسخ" : "تعذر النسخ — انسخ يدويًا"); }
+        );
+      }else{
+        show(fallbackCopy(text) ? "تم النسخ" : "تعذر النسخ — انسخ يدويًا");
+      }
+    });
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,56 @@
+/* Progressive enhancement: no hidden content without fx-ready. */
+html.fx-ready body .fx-hidden {
+  transition: opacity 680ms cubic-bezier(.22,1,.36,1) var(--fx-d,0ms),
+    transform 680ms cubic-bezier(.22,1,.36,1) var(--fx-d,0ms),
+    border-color 350ms ease, box-shadow 350ms ease, background-color 350ms ease;
+}
+html.fx-ready .fx-hidden:not(.fx-in) { opacity:0; transform:translateY(20px); }
+html.fx-ready :is(.card,.stat,.service).fx-hidden:not(.fx-in) {
+  transform:translateY(20px) scale(.985);
+}
+html.fx-ready .fx-hidden:focus-within {
+  opacity:1; transform:none; transition-delay:0ms;
+}
+html.fx-ready header.top { transition:box-shadow 350ms ease; }
+html.fx-ready header.top .wrap { transition:padding 350ms ease; }
+html.fx-ready header.top img { transition:height 350ms ease; }
+html.fx-ready.fx-scrolled header.top { box-shadow:0 5px 22px rgba(46,34,23,.08); }
+html.fx-ready.fx-scrolled header.top .wrap { padding-block:7px; }
+html.fx-ready.fx-scrolled header.top img { height:46px; }
+html.fx-ready nav a.active:not(.cta) {
+  background:var(--sand); color:var(--bronze-deep);
+  box-shadow:inset 0 -2px 0 var(--gold);
+}
+html.fx-ready nav a.cta.active { box-shadow:0 0 0 2px var(--gold); }
+html.fx-ready .service, html.fx-ready .client, html.fx-ready .value {
+  transition:transform 350ms cubic-bezier(.22,1,.36,1),
+    border-color 350ms ease, box-shadow 350ms ease, background-color 350ms ease;
+}
+html.fx-ready .service .num { transition:color 350ms ease; }
+@media (hover:hover) and (pointer:fine) {
+  html.fx-ready .service:hover {
+    border-color:var(--gold);
+    box-shadow:0 14px 30px rgba(46,34,23,.10),0 0 0 1px rgba(201,168,108,.16);
+  }
+  html.fx-ready .service:hover .num { color:var(--gold); }
+  html.fx-ready .client:hover {
+    transform:translateX(-3px); border-color:var(--gold);
+    box-shadow:0 10px 26px rgba(46,34,23,.07),0 0 0 1px var(--gold);
+  }
+  html.fx-ready[dir="ltr"] .client:hover { transform:translateX(3px); }
+  html.fx-ready .value:hover {
+    background-color:#fff; border-color:var(--gold);
+    box-shadow:0 0 0 1px var(--gold);
+  }
+}
+@media (max-width:620px) {
+  html.fx-ready.fx-scrolled header.top img { height:38px; }
+}
+/* Fail open immediately when the preference changes, before JS responds. */
+@media (prefers-reduced-motion:reduce) {
+  html { scroll-behavior:auto!important; }
+  html.fx-ready .fx-hidden:not(.fx-in) { opacity:1; transform:none; }
+  html *,html *::before,html *::after {
+    transition:none!important; animation:none!important;
+  }
+}

@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>شركة ارتقاء التنفيذية</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/fx.css">
+<script src="assets/fx.js" defer></script>
+<style>
+:root{
+  /* الهوية v3: عاجي/برونزي، صور duotone تحت طبقات شفافة، لوحات زجاجية، خطوط ذهبية — تخطيط: أقسام فوق خلفيات مصورة وأرقام مشرقية ضخمة */
+  --ivory:#FAF7F1;
+  --sand:#F1E9DC;
+  --bronze:#A97E4F;
+  --bronze-deep:#7A5936;
+  --ink:#2E2217;
+  --ink-soft:#6B5A48;
+  --gold:#C9A86C;
+  --teal:#2F8F8F;
+  --line:#E4D8C4;
+  --glass:rgba(255,255,255,.72);
+  --tan-1:#C69D72;
+  --tan-2:#B08756;
+  --font-display:"Amiri","Times New Roman",serif;
+  --font-body:"Tajawal","Segoe UI",system-ui,sans-serif;
+  color-scheme: light;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+body{
+  font-family:var(--font-body);
+  background:var(--ivory);
+  color:var(--ink);
+  line-height:1.8;
+  font-size:17px;
+}
+img{max-width:100%}
+a{color:var(--bronze-deep)}
+.wrap{max-width:1100px;margin-inline:auto;padding-inline:20px}
+
+/* أدوات v3 */
+.ph{position:relative;overflow:hidden}
+.ph-bg{position:absolute;inset:0;background-size:cover;background-position:center;z-index:0}
+.bg-veil{position:absolute;inset:0;z-index:1;background:rgba(250,247,241,.88)}
+.bg-veil--side{background:linear-gradient(270deg,rgba(250,247,241,.58) 0%,rgba(250,247,241,.90) 40%,rgba(250,247,241,.97) 100%)}
+.bg-veil--bottom{background:linear-gradient(0deg,rgba(250,247,241,.62) 0%,rgba(250,247,241,.94) 45%,rgba(250,247,241,.98) 100%)}
+.bg-veil--sand{background:rgba(241,233,220,.92)}
+.ph > .wrap{position:relative;z-index:2}
+.glass{
+  background:var(--glass);
+  border:1px solid rgba(201,168,108,.45);
+  border-radius:16px;
+  box-shadow:0 18px 44px rgba(46,34,23,.10);
+  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+}
+.glass--dark{
+  background:rgba(62,46,30,.55);color:var(--ivory);
+  border:1px solid rgba(201,168,108,.5);
+}
+.bignum{
+  position:absolute;z-index:1;pointer-events:none;user-select:none;
+  font-family:var(--font-display);font-weight:700;line-height:1;
+  font-size:clamp(130px,22vw,230px);
+  color:transparent;-webkit-text-stroke:1.5px rgba(201,168,108,.5);
+  top:6px;inset-inline-start:2vw;
+}
+.art{stroke:var(--gold);fill:none;stroke-width:1.6;position:absolute;pointer-events:none;opacity:.5;z-index:1}
+.orn{display:block;margin:16px auto 0;width:150px;height:18px;stroke:var(--gold);fill:none;stroke-width:1.4}
+
+/* ===== الشريط العلوي ===== */
+header.top{
+  position:sticky;top:0;z-index:50;
+  background:rgba(250,247,241,.82);
+  backdrop-filter:blur(12px);
+  -webkit-backdrop-filter:blur(12px);
+  border-bottom:1px solid rgba(201,168,108,.5);
+}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:10px}
+.top img{height:52px;width:auto;display:block}
+nav{display:flex;gap:4px;flex-wrap:wrap}
+nav a{
+  text-decoration:none;color:var(--ink);font-weight:500;
+  padding:8px 14px;border-radius:999px;font-size:15.5px;
+  transition:background .2s,color .2s;
+}
+nav a:hover,nav a:focus-visible{background:var(--sand);color:var(--bronze-deep)}
+nav a:focus-visible{outline:2px solid var(--bronze);outline-offset:2px}
+nav a.cta{background:linear-gradient(170deg,var(--tan-1),var(--tan-2));color:#fff;box-shadow:0 6px 16px rgba(176,135,86,.35)}
+nav a.cta:hover{background:linear-gradient(170deg,#CFA87E,var(--tan-2));color:#fff}
+
+/* ===== الواجهة ===== */
+.hero{
+  position:relative;
+  background:var(--ivory);
+  color:var(--ink);
+  text-align:center;
+  overflow:hidden;
+}
+.hero-bg{
+  position:absolute;inset:-4%;z-index:0;
+  background:url("assets/hero-light.jpg") center/cover no-repeat;
+  animation:kenburns 28s ease-in-out infinite alternate;
+  will-change:transform;
+}
+@keyframes kenburns{
+  from{transform:scale(1) translateY(0)}
+  to{transform:scale(1.12) translateY(-1.5%)}
+}
+.hero::before{
+  content:"";position:absolute;inset:0;z-index:1;
+  background:linear-gradient(180deg,rgba(250,247,241,.78),rgba(250,247,241,.42) 55%,rgba(250,247,241,.9));
+}
+.hero canvas.dust{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
+.hero .wrap{position:relative;z-index:3;padding-block:64px 84px}
+.hero svg.art--scales{width:190px;height:210px;inset-inline-start:4%;bottom:8%;opacity:.3}
+.hero svg.art--ribbon{width:420px;height:120px;inset-inline-end:-40px;top:10%;opacity:.25}
+@keyframes logoIn{
+  from{opacity:0;transform:translateY(16px) scale(.96)}
+  to{opacity:1;transform:translateY(0) scale(1)}
+}
+.hero .plaque{
+  width:min(320px,74vw);
+  margin-inline:auto;
+  padding:36px 26px;
+  background:linear-gradient(170deg,var(--tan-1),var(--tan-2));
+  border-radius:999px 999px 18px 18px;
+  position:relative;
+  box-shadow:0 30px 70px rgba(110,78,45,.3);
+  animation:logoIn 1.1s cubic-bezier(.2,.7,.2,1) both;
+}
+.hero .plaque::after{
+  content:"";position:absolute;inset:11px;
+  border:1px solid rgba(255,255,255,.5);
+  border-radius:999px 999px 10px 10px;
+  pointer-events:none;
+}
+.hero .plaque img{display:block;width:100%;height:auto}
+@keyframes riseIn{
+  from{opacity:0;transform:translateY(26px)}
+  to{opacity:1;transform:translateY(0)}
+}
+.hero h1{
+  font-family:var(--font-display);
+  font-size:clamp(23px,3.4vw,34px);
+  font-weight:400;line-height:1.6;color:var(--bronze-deep);
+  margin-top:34px;text-wrap:balance;
+  animation:riseIn .9s cubic-bezier(.2,.7,.2,1) .25s both;
+}
+.hero p.tag{
+  margin-top:12px;color:var(--ink-soft);font-size:clamp(16px,2.2vw,19.5px);
+  max-width:46ch;margin-inline:auto;text-wrap:balance;
+  animation:riseIn .9s cubic-bezier(.2,.7,.2,1) .4s both;
+}
+.hero .rule{
+  width:140px;height:2px;margin:26px auto 0;border-radius:2px;
+  background:linear-gradient(90deg,var(--gold),#FFF0CF,var(--gold));
+  background-size:220% 100%;
+  animation:riseIn .9s cubic-bezier(.2,.7,.2,1) .55s both,shimmer 3.2s linear 1.5s infinite;
+}
+@keyframes shimmer{
+  from{background-position:200% 0}
+  to{background-position:-20% 0}
+}
+.hero .actions{
+  margin-top:30px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap;
+  animation:riseIn .9s cubic-bezier(.2,.7,.2,1) .7s both;
+}
+.btn{
+  display:inline-block;text-decoration:none;font-weight:700;font-size:16px;
+  padding:12px 32px;border-radius:999px;transition:transform .2s,background .2s,box-shadow .2s;
+  position:relative;overflow:hidden;
+}
+.btn::after{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.38) 50%,transparent 60%);
+  transform:translateX(-130%);
+}
+.btn:hover::after{transform:translateX(130%);transition:transform .65s ease}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 22px rgba(0,0,0,.25)}
+.btn-gold{background:var(--gold);color:#352513}
+.btn-ghost{border:1.5px solid rgba(169,126,79,.65);color:var(--bronze-deep);background:rgba(255,255,255,.4)}
+.btn:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+
+/* ===== الأقسام ===== */
+section{padding-block:76px}
+.kicker{
+  color:var(--bronze);font-weight:800;letter-spacing:.5px;font-size:14.5px;
+  display:flex;align-items:center;gap:10px;justify-content:center;
+}
+.kicker::before,.kicker::after{content:"";width:34px;height:1.5px;background:var(--gold)}
+h2{
+  font-family:var(--font-display);font-size:clamp(28px,3.8vw,42px);
+  color:var(--bronze-deep);text-align:center;margin-top:8px;text-wrap:balance;
+}
+h2::after{
+  content:"";display:block;width:58px;height:2px;margin:14px auto 0;
+  background:linear-gradient(90deg,transparent,var(--gold),transparent);
+}
+.band h2{color:var(--bronze-deep)}
+.lead{max-width:62ch;margin:18px auto 0;text-align:center;color:var(--ink-soft)}
+
+/* شريط الأرقام */
+.stats{padding-block:0;background:transparent;position:relative;z-index:3}
+.stats-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:0;
+  transform:translateY(-38px);
+  background:rgba(255,255,255,.62);
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+  border:1px solid rgba(201,168,108,.5);
+  border-radius:16px;overflow:hidden;
+  box-shadow:0 24px 54px rgba(110,78,45,.18);
+  position:relative;
+}
+.stats-grid::after{
+  content:"";position:absolute;inset:9px;
+  border:1px solid rgba(201,168,108,.35);border-radius:10px;pointer-events:none;
+}
+.stat{text-align:center;padding:26px 16px;color:var(--ink)}
+.stat + .stat{border-inline-start:1px solid rgba(201,168,108,.35)}
+.stat-num{
+  font-family:var(--font-display);font-weight:700;font-size:44px;line-height:1.2;
+  color:var(--bronze-deep);font-variant-numeric:tabular-nums;
+}
+.stat-label{color:var(--ink-soft);font-size:15px;margin-top:2px}
+
+/* من نحن */
+.about{display:grid;grid-template-columns:1.1fr .9fr;gap:44px;align-items:center;margin-top:44px}
+.about .txt{padding:30px 28px}
+.about .txt p+p{margin-top:16px}
+.about .txt p{color:var(--ink);max-width:60ch}
+.about figure{display:flex;justify-content:center}
+.about .arch{
+  width:min(380px,100%);height:480px;
+  border-radius:999px 999px 18px 18px;overflow:hidden;position:relative;
+  box-shadow:0 30px 70px rgba(110,78,45,.28);
+}
+.about .arch img{width:100%;height:100%;object-fit:cover;display:block}
+.about .arch::after{
+  content:"";position:absolute;inset:12px;z-index:1;
+  border:1px solid rgba(255,255,255,.55);
+  border-radius:999px 999px 10px 10px;pointer-events:none;
+}
+
+/* الرؤية والرسالة */
+.cards2{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:44px}
+.cards2 .card{padding:32px 30px}
+.card h3{
+  font-family:var(--font-display);font-size:26px;color:var(--bronze-deep);
+  display:flex;align-items:center;gap:12px;margin-bottom:12px;
+}
+.card h3 .dot{width:10px;height:10px;border-radius:50%;background:var(--teal);flex:none}
+.card p{color:var(--ink-soft)}
+
+/* القيم */
+.values{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin-top:30px;position:relative;z-index:2}
+.value{
+  background:rgba(255,255,255,.8);border:1px solid rgba(201,168,108,.5);border-radius:999px;
+  padding:10px 22px;font-weight:700;color:var(--bronze-deep);font-size:15.5px;
+  display:flex;align-items:center;gap:10px;
+}
+.value .num{
+  font-family:var(--font-display);color:var(--gold);font-size:19px;font-weight:700;
+}
+
+/* الخدمات */
+.services{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:44px;position:relative;z-index:2}
+.service{
+  background:#fff;border:1px solid var(--line);border-radius:14px;
+  padding:26px 24px;position:relative;overflow:hidden;
+  transition:transform .2s,box-shadow .2s;
+}
+.service::before{
+  content:"";position:absolute;inset:8px;
+  border:1px solid rgba(201,168,108,.28);border-radius:9px;pointer-events:none;
+}
+.service:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(46,34,23,.10)}
+.service .num{
+  font-family:var(--font-display);font-weight:700;font-size:50px;line-height:1;
+  color:transparent;-webkit-text-stroke:1.2px var(--gold);
+}
+.service h3{font-size:18.5px;color:var(--bronze-deep);margin-top:10px}
+.service p{color:var(--ink-soft);font-size:15.5px;margin-top:8px}
+.service::after{
+  content:"";position:absolute;inset-inline-start:0;top:0;bottom:0;width:4px;
+  background:linear-gradient(180deg,var(--gold),var(--bronze));
+  opacity:0;transition:opacity .2s;
+}
+.service:hover::after{opacity:1}
+
+/* العملاء */
+.clients{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:44px;position:relative;z-index:2}
+.client{
+  background:var(--glass);border:1px solid rgba(201,168,108,.45);border-radius:12px;
+  padding:18px 20px;font-weight:500;color:var(--ink);
+  display:flex;align-items:center;gap:12px;
+  box-shadow:0 10px 26px rgba(46,34,23,.07);
+  -webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px);
+}
+.client svg{flex:none;color:var(--gold)}
+
+/* شريط دعوة */
+.band{
+  background:var(--sand);
+  position:relative;color:var(--ink);text-align:center;overflow:hidden;
+}
+.band-bg{
+  position:absolute;inset:-4%;z-index:0;
+  background:url("assets/band-light.jpg") center/cover no-repeat;
+  animation:kenburns 34s ease-in-out infinite alternate;
+  will-change:transform;
+}
+.band::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(241,233,220,.5),rgba(250,247,241,.72))}
+.band svg.art--ribbon{width:460px;height:130px;inset-inline-start:-60px;bottom:-16px;opacity:.4;z-index:1}
+.band .wrap{position:relative;z-index:2;padding-block:60px}
+.band .inner{max-width:640px;margin-inline:auto;padding:36px 28px;border-radius:16px}
+.band p{margin-top:12px;color:var(--ink-soft)}
+.band .btn{margin-top:24px}
+
+/* التواصل */
+.contact{display:grid;grid-template-columns:repeat(2,1fr);gap:22px;margin-top:44px;max-width:860px;margin-inline:auto;position:relative;z-index:2}
+.contact .card{display:flex;gap:16px;align-items:flex-start;padding:26px 24px}
+.contact .ico{
+  flex:none;width:46px;height:46px;border-radius:12px;
+  background:linear-gradient(170deg,var(--tan-1),var(--tan-2));
+  display:grid;place-items:center;color:#fff;
+  box-shadow:0 8px 18px rgba(176,135,86,.35);
+}
+.contact h3{font-size:16px;color:var(--bronze);margin-bottom:4px;font-family:var(--font-body);font-weight:800}
+.contact p,.contact a{font-size:16.5px;color:var(--ink);text-decoration:none;word-break:break-word}
+.contact a:hover{color:var(--bronze-deep);text-decoration:underline}
+.contact .full{grid-column:1/-1}
+
+/* التذييل */
+footer{
+  background:linear-gradient(170deg,var(--tan-1),var(--tan-2));
+  color:#fff;text-align:center;
+  padding-block:38px;font-size:15px;
+  border-top:2px solid var(--gold);
+}
+footer img{height:70px;width:auto;margin-inline:auto;display:block;margin-bottom:14px}
+footer .rule{width:90px;height:1.5px;background:rgba(255,255,255,.65);margin:16px auto}
+footer p{color:rgba(255,255,255,.95)}
+
+/* البطاقات العامة */
+.card{
+  background:var(--glass);
+  border:1px solid rgba(201,168,108,.45);
+  border-radius:16px;
+  box-shadow:0 18px 44px rgba(46,34,23,.10);
+  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+}
+
+/* استجابة */
+@media (max-width:900px){
+  .services{grid-template-columns:repeat(2,1fr)}
+  .clients{grid-template-columns:repeat(2,1fr)}
+  .about{grid-template-columns:1fr}
+  .about .arch{height:420px}
+  .bignum{font-size:clamp(110px,26vw,170px)}
+  .hero svg.art--ribbon{display:none}
+}
+@media (max-width:620px){
+  .services,.clients,.cards2,.contact{grid-template-columns:1fr}
+  .stats-grid{grid-template-columns:1fr;transform:translateY(-22px)}
+  .stat + .stat{border-inline-start:none;border-top:1px solid rgba(255,255,255,.3)}
+  nav a{padding:7px 10px;font-size:14.5px}
+  .top img{height:42px}
+  section{padding-block:58px}
+  .hero svg.art--scales{display:none}
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="art-scales" viewBox="0 0 200 220">
+      <path d="M100 18v170M78 196h44M86 188h28M100 18l-58 16M100 18l58 16M42 34v6M158 34v6
+               M42 40 20 92a22 14 0 0 0 44 0L42 40ZM158 40l-22 52a22 14 0 0 0 44 0L158 40Z
+               M94 18a6 6 0 1 1 12 0 6 6 0 1 1-12 0ZM100 8v4"/>
+    </symbol>
+    <symbol id="art-ribbon" viewBox="0 0 400 120">
+      <path d="M0 90 C 80 20, 150 110, 230 50 S 360 30, 400 70
+               M0 104 C 85 36, 152 122, 232 64 S 362 44, 400 84"/>
+    </symbol>
+    <symbol id="orn-diamonds" viewBox="0 0 150 18">
+      <path d="M0 9h52M98 9h52M75 1.5 82.5 9 75 16.5 67.5 9ZM58 9l5-5 5 5-5 5Zm34 0 5-5 5 5-5 5Z"/>
+    </symbol>
+  </defs>
+</svg>
+
+<header class="top">
+  <div class="wrap">
+    <img src="assets/logo-bronze.png" alt="شعار شركة ارتقاء التنفيذية">
+    <nav aria-label="التنقل الرئيسي">
+      <a href="#about">من نحن</a>
+      <a href="#vision">رؤيتنا</a>
+      <a href="#services">خدماتنا</a>
+      <a href="#clients">عملاؤنا</a>
+      <a href="#contact" class="cta">تواصل معنا</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero" id="home">
+  <div class="hero-bg" aria-hidden="true"></div>
+  <canvas class="dust" aria-hidden="true"></canvas>
+  <svg class="art art--scales" aria-hidden="true"><use href="#art-scales"/></svg>
+  <svg class="art art--ribbon" aria-hidden="true"><use href="#art-ribbon"/></svg>
+  <div class="wrap">
+    <div class="plaque">
+      <img src="assets/logo-white.png" alt="شركة ارتقاء التنفيذية للمحاماة والاستشارات القانونية">
+    </div>
+    <h1>رعاية قانونية متميزة تستند إلى الأمانة والاحتراف</h1>
+    <p class="tag">خدمات واستشارات قانونية شاملة للأفراد والشركات والمؤسسات في المملكة العربية السعودية</p>
+    <div class="rule" aria-hidden="true"></div>
+    <div class="actions">
+      <a class="btn btn-gold" href="#services">استعرض خدماتنا</a>
+      <a class="btn btn-ghost" href="#contact">تواصل معنا</a>
+    </div>
+  </div>
+</section>
+
+<section class="stats" aria-label="أرقامنا">
+  <div class="wrap">
+    <div class="stats-grid">
+      <div class="stat"><div class="stat-num"><span data-count="12">١٢</span></div><div class="stat-label">خدمة قانونية متخصصة</div></div>
+      <div class="stat"><div class="stat-num"><span data-count="11">١١</span></div><div class="stat-label">عميلًا وشريك نجاح</div></div>
+      <div class="stat"><div class="stat-num"><span data-count="5">٥</span></div><div class="stat-label">قيم راسخة نلتزم بها</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="about" class="ph">
+  <div class="ph-bg" style="background-image:url('assets/scales-portrait.jpg')" aria-hidden="true"></div>
+  <div class="bg-veil bg-veil--side" aria-hidden="true"></div>
+  <div class="bignum" aria-hidden="true">٠١</div>
+  <div class="wrap">
+    <p class="kicker">تعرف علينا</p>
+    <h2>من نحن</h2>
+    <div class="about">
+      <div class="txt glass">
+        <p>تأسست شركة ارتقاء التنفيذية للمحاماة والاستشارات القانونية في المملكة العربية السعودية في مدينة الرياض، ومنذ نشأتها قمنا بتقديم مجموعة متنوعة من الخدمات والاستشارات القانونية الرائدة والشاملة لكافة القطاعات ومختلف المجالات التي نفتخر بالتعامل معها.</p>
+        <p>ونعمل بجد لتحقيق أهداف ومصالح عملائنا بكل كفاءة، مما يضمن الوصول إلى النتائج المثلى من خلال خدماتنا القانونية الموثوقة، حيث نركز في أعمالنا على نيل رضا العملاء وكسب ثقتهم عبر الفهم الدقيق لتفاصيل قضاياهم.</p>
+      </div>
+      <figure>
+        <div class="arch">
+          <img src="assets/scales-portrait.jpg" alt="ميزان العدالة">
+        </div>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section id="vision" class="ph" style="background:var(--sand)">
+  <div class="ph-bg" style="background-image:url('assets/books-wide.jpg')" aria-hidden="true"></div>
+  <div class="bg-veil bg-veil--sand" aria-hidden="true"></div>
+  <div class="bignum" aria-hidden="true">٠٢</div>
+  <div class="wrap">
+    <p class="kicker">منهجنا</p>
+    <h2>رؤيتنا ورسالتنا</h2>
+    <div class="cards2">
+      <div class="card">
+        <h3><span class="dot" aria-hidden="true"></span>رؤيتنا</h3>
+        <p>توفير رعاية قانونية متميزة لعملائنا.</p>
+      </div>
+      <div class="card">
+        <h3><span class="dot" aria-hidden="true"></span>رسالتنا</h3>
+        <p>تمكين الأفراد والشركات والمؤسسات من حقوقهم وتوعيتهم في كل المجالات، وتقديم الضمانات النظامية لهم وتمثيلهم أمام القضاء، وأن نكون في الصدارة في مجال الخدمات القانونية من خلال الأمانة والإخلاص في العمل والمحافظة على أسرار العملاء وخصوصياتهم وتحقيق مصالحهم بكل فعالية وكفاءة.</p>
+      </div>
+    </div>
+    <h2 style="margin-top:56px">قيمنا</h2>
+    <p class="lead">نسعى جاهدين للتطبيق العملي للقيم التي نؤمن بها بشكل مطلق، وأهمها:</p>
+    <div class="values">
+      <span class="value"><span class="num">٠١</span>النزاهة والشفافية</span>
+      <span class="value"><span class="num">٠٢</span>الالتزام بأخلاقيات مهنة المحاماة</span>
+      <span class="value"><span class="num">٠٣</span>الإبداع والابتكار</span>
+      <span class="value"><span class="num">٠٤</span>الاحترافية والتخصصية المهنية</span>
+      <span class="value"><span class="num">٠٥</span>السرية في التعامل</span>
+    </div>
+  </div>
+</section>
+
+<section id="services" class="ph">
+  <div class="bignum" aria-hidden="true">٠٣</div>
+  <div class="wrap">
+    <p class="kicker">ماذا نقدم</p>
+    <h2>خدماتنا المهنية</h2>
+    <p class="lead">نقدم مجموعة واسعة من الخدمات القانونية الرائدة بشكل احترافي، ملائمة لطبيعة عمل العملاء، مستندة في ذلك على منهجية قانونية تتماشى مع المتغيرات والتطورات الحديثة.</p>
+    <div class="services">
+      <div class="service"><div class="num">٠١</div><h3>التقاضي وحل النزاعات</h3><p>التمثيل والترافع أمام المحاكم والجهات العدلية في مختلف المجالات.</p></div>
+      <div class="service"><div class="num">٠٢</div><h3>الاستشارات القانونية</h3><p>تقديم كافة الاستشارات القانونية مع الامتثال الكامل للقوانين المحلية.</p></div>
+      <div class="service"><div class="num">٠٣</div><h3>تحصيل الديون</h3><p>تحصيل ديون العملاء بالطرق القانونية.</p></div>
+      <div class="service"><div class="num">٠٤</div><h3>العقود والأنظمة التجارية</h3><p>التفاوض وصياغة العقود التجارية ومراجعتها بما يتفق مع الأنظمة واللوائح المعمول بها وتقديم المشورة القانونية المتعلقة بكافة الصفقات والتعاقدات التجارية.</p></div>
+      <div class="service"><div class="num">٠٥</div><h3>الزكاة والضريبة</h3><p>تقديم المشورة القانونية بشأن المسائل النظامية بأنظمة الضريبة والزكاة، والتمثيل أمام اللجان الضريبية المختصة.</p></div>
+      <div class="service"><div class="num">٠٦</div><h3>التوثيق القانوني</h3><p>توثيق الوكالات والعقود.</p></div>
+      <div class="service"><div class="num">٠٧</div><h3>خدمات الشركات</h3><p>تقديم الاستشارات القانونية، وهيكلة الأعمال التجارية وفق الأطر والمحددات النظامية، وإصدار التراخيص النظامية اللازمة لممارسة الأعمال التجارية.</p></div>
+      <div class="service"><div class="num">٠٨</div><h3>نظام العمل والعلاقات العمالية</h3><p>التمثيل في النزاعات العمالية ومراجعة لوائح العمل والعقود العمالية بمختلف أشكالها النظامية.</p></div>
+      <div class="service"><div class="num">٠٩</div><h3>القضايا العقارية</h3><p>صياغة وإعداد عقود بيع وشراء الأراضي والعقارات، وخدمات التسجيل العيني للعقارات.</p></div>
+      <div class="service"><div class="num">١٠</div><h3>التحكيم والتسوية</h3><p>توفير الطرق البديلة عن القضاء لحل النزاعات.</p></div>
+      <div class="service"><div class="num">١١</div><h3>الدراسات واللوائح القانونية</h3><p>إعداد وصياغة الدراسات والأنظمة واللوائح القانونية.</p></div>
+      <div class="service"><div class="num">١٢</div><h3>التأمين</h3><p>تقديم المشورة القانونية بشأن المسائل المتعلقة بأنظمة التأمين، والتمثيل أمام اللجان التأمينية.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="clients" class="ph">
+  <div class="ph-bg" style="background-image:url('assets/gavel-wide.jpg')" aria-hidden="true"></div>
+  <div class="bg-veil" aria-hidden="true"></div>
+  <div class="bignum" aria-hidden="true">٠٤</div>
+  <div class="wrap">
+    <p class="kicker">شركاء النجاح</p>
+    <h2>عملاؤنا</h2>
+    <p class="lead">نفتخر بعملائنا وشركاء النجاح من كافة القطاعات على المستويين المحلي والدولي، ونعمل بشكل دؤوب للتواصل والمتابعة المستمرة معهم.</p>
+    <div class="clients">
+      <div class="client"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>السفارة الهندية بالمملكة العربية السعودية</div>
+      <div class="client"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>مجمع لميس الطبي</div>
+      <div class="client"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>شركة فنية الإتقان لتحصيل الديون</div>
+      <div class="client"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>آل حمدان للذهب والمجوهرات</div>
+      <div class="client"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>شركة باحشوان بارت للتجارة</div>
+      <div class="client"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>شركة رود للخدمات اللوجستية</div>
+      <div class="client"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>شركة الخليج المتطورة للمقاولات</div>
+      <div class="client"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>مؤسسة بيت التكييف للمقاولات</div>
+      <div class="client"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>مؤسسة ملوح الملوحي</div>
+      <div class="client"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>مؤسسة أحمد العامودي للتجارة</div>
+      <div class="client"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>مؤسسة سلطان محصان العتيبي</div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="band-bg" aria-hidden="true"></div>
+  <svg class="art art--ribbon" aria-hidden="true"><use href="#art-ribbon"/></svg>
+  <div class="wrap">
+    <div class="inner glass">
+      <h2>نحن في خدمتكم</h2>
+      <p>فريقنا القانوني جاهز لدراسة قضيتكم وتقديم المشورة المناسبة.</p>
+      <a class="btn btn-gold" href="#contact">احجز استشارتك الآن</a>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="ph">
+  <div class="bignum" aria-hidden="true">٠٥</div>
+  <div class="wrap">
+    <p class="kicker">يسعدنا تواصلكم</p>
+    <h2>تواصل معنا</h2>
+    <div class="contact">
+      <div class="card full">
+        <div class="ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 10c0 7-9 12-9 12s-9-5-9-12a9 9 0 1 1 18 0Z"/><circle cx="12" cy="10" r="3"/></svg></div>
+        <div><h3>العنوان</h3><p><a href="https://maps.app.goo.gl/dxqqiZtsg6FvVr17A" target="_blank" rel="noopener">المملكة العربية السعودية – الرياض – حي الملك فيصل – شارع خالد بن الوليد</a></p>
+        <p style="font-size:13.5px;color:var(--bronze);margin-top:4px">اضغط على العنوان للانتقال إلى الموقع في خرائط Google</p></div>
+      </div>
+      <div class="card">
+        <div class="ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413"/></svg></div>
+        <div><h3>واتساب</h3><p><a href="https://wa.me/966549420001" target="_blank" rel="noopener" dir="ltr">0549420001</a></p></div>
+      </div>
+      <div class="card">
+        <div class="ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></svg></div>
+        <div><h3>جوال</h3><p><a href="tel:+966549420001" dir="ltr">0549420001</a></p></div>
+      </div>
+      <div class="card">
+        <div class="ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .8 2.9a2 2 0 0 1-.5 2.1L8.1 10a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.4 1.9.7 2.9.8a2 2 0 0 1 1.7 2Z"/></svg></div>
+        <div><h3>هاتف</h3><p><a href="tel:+966112500001" dir="ltr">0112500001</a></p></div>
+      </div>
+      <div class="card">
+        <div class="ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 7L22 7"/></svg></div>
+        <div><h3>البريد الإلكتروني</h3><p><a href="mailto:info@erteqa.co" dir="ltr">info@erteqa.co</a></p></div>
+      </div>
+      <div class="card">
+        <div class="ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.9 2H22l-6.8 7.8L23.3 22h-6.3l-4.9-6.4L6.5 22H3.4l7.3-8.3L1.2 2h6.4l4.4 5.9L18.9 2Zm-1.1 18.1h1.7L7.1 3.8H5.3l12.5 16.3Z"/></svg></div>
+        <div><h3>منصة X</h3><p><a href="https://x.com/ErtiqaLaw" target="_blank" rel="noopener" dir="ltr">@ErtiqaLaw</a></p></div>
+      </div>
+      <div class="card">
+        <div class="ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg></div>
+        <div><h3>تيك توك</h3><p><a href="https://www.tiktok.com/@ertiqaa3" target="_blank" rel="noopener" dir="ltr">@ertiqaa3</a></p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <img src="assets/logo-white.png" alt="">
+    <div class="rule" aria-hidden="true"></div>
+    <p>شركة ارتقاء التنفيذية للمحاماة والاستشارات القانونية — جميع الحقوق محفوظة</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+  var canvas = document.querySelector(".hero canvas.dust");
+  if(!canvas) return;
+  var ctx = canvas.getContext("2d");
+  if(!ctx) return;
+  var hero = canvas.parentElement, parts = [], raf = 0, W = 0, H = 0;
+  var DPR = Math.min(window.devicePixelRatio || 1, 2);
+  function size(){
+    W = hero.clientWidth; H = hero.clientHeight;
+    canvas.width = W * DPR; canvas.height = H * DPR;
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  }
+  function makeParts(){
+    var n = Math.min(54, Math.max(26, Math.round(W / 24)));
+    parts = [];
+    for(var i = 0; i < n; i++){
+      parts.push({
+        x: Math.random() * W,
+        y: Math.random() * H,
+        r: 0.7 + Math.random() * 1.9,
+        vy: 0.08 + Math.random() * 0.22,
+        vx: (Math.random() - 0.5) * 0.12,
+        a: 0.15 + Math.random() * 0.5,
+        tw: 0.4 + Math.random() * 1.2,
+        ph: Math.random() * Math.PI * 2
+      });
+    }
+  }
+  var t0 = performance.now();
+  function frame(now){
+    var t = (now - t0) / 1000;
+    ctx.clearRect(0, 0, W, H);
+    for(var i = 0; i < parts.length; i++){
+      var p = parts[i];
+      p.y -= p.vy; p.x += p.vx + Math.sin(t * 0.6 + p.ph) * 0.05;
+      if(p.y < -4){ p.y = H + 4; p.x = Math.random() * W; }
+      if(p.x < -4) p.x = W + 4; else if(p.x > W + 4) p.x = -4;
+      var al = p.a * (0.55 + 0.45 * Math.sin(t * p.tw + p.ph));
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fillStyle = "rgba(169,126,79," + al.toFixed(3) + ")";
+      ctx.fill();
+    }
+    raf = requestAnimationFrame(frame);
+  }
+  function start(){ if(!raf){ t0 = performance.now(); raf = requestAnimationFrame(frame); } }
+  function stop(){ if(raf){ cancelAnimationFrame(raf); raf = 0; } }
+  size(); makeParts();
+  if(!reduce.matches) start();
+  window.addEventListener("resize", function(){ size(); makeParts(); });
+  document.addEventListener("visibilitychange", function(){
+    document.hidden ? stop() : start();
+  });
+  reduce.addEventListener && reduce.addEventListener("change", function(e){
+    if(e.matches){ stop(); ctx.clearRect(0, 0, W, H); } else { start(); }
+  });
+})();
+</script>
+</body>
+</html>
